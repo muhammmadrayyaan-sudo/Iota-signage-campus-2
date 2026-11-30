@@ -119,6 +119,56 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 .gth{flex-direction:column;font-size:calc(1.9vh*var(--fit,1))}
 .gbv{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.5vh;padding:0}
 .rmb{background:#1c1416;color:#fff;padding:.05em .45em;border-radius:.35em;letter-spacing:.04em}
+/* ===== Board view (admin office, 27 Nov): IOTA red/white theme — one row per class: NOW | NEXT | LATER ===== */
+#gridWrap.board{background:radial-gradient(120% 80% at 100% 0%,#fff3f3 0%,#fff 45%),#fff}
+.brd{display:flex;flex-direction:column;height:100%;min-height:0;padding:.8vh 1vw 1vh;box-sizing:border-box;color:var(--ink);font-family:var(--display)}
+.bh,.br{display:grid;grid-template-columns:10vw minmax(0,1.4fr) minmax(0,1.15fr) minmax(0,1fr);gap:.8vw;align-items:stretch}
+.bh{padding:.3vh .4vw .7vh;font:800 2.1vh var(--display);letter-spacing:.12em;color:var(--red);text-transform:uppercase;border-bottom:.35vh solid transparent;border-image:linear-gradient(90deg,#a30404,#C9A227 60%,transparent) 1;margin-bottom:.8vh}
+.bh span{display:flex;align-items:center;gap:.5em}
+.bh .hn i{width:.8em;height:.8em;border-radius:50%;background:#B3121F}
+@keyframes bDot{0%{box-shadow:0 0 0 0 rgba(179,18,31,.6)}100%{box-shadow:0 0 0 .8em rgba(179,18,31,0)}}
+.brows{flex:1;display:flex;flex-direction:column;gap:.7vh;min-height:0}
+.br{flex:1 1 0;min-height:0;padding:0 .5vw 0 0;border-radius:1.1vh;background:#fff;border:.15vh solid #f0e2e2;box-shadow:0 .25vh .9vh rgba(120,20,30,.07);overflow:hidden}
+.br:nth-child(even){background:#fffafa}
+.bc{min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center}
+.bcls{margin:0;border-radius:0 1vh 1vh 0;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.14)),var(--c);box-shadow:inset 0 .25vh 0 rgba(255,255,255,.35);color:var(--on);gap:.45em;padding:0 .7em;font:800 calc(3.2vh*var(--fit,1)) var(--display);line-height:1}
+.bcls b{font-size:.62em;background:rgba(255,255,255,.3);padding:.18em .4em;border-radius:.35em}
+.bcls span{white-space:nowrap}.bcls.long{font-size:calc(2.35vh*var(--fit,1))}
+.bnow{position:relative;gap:.9vw;padding:0 .9vw .5vh;margin:.45vh 0;border-radius:1vh;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(0,0,0,.12)),var(--c);color:var(--on);border:none;box-shadow:0 .4vh 1.2vh var(--tint2),inset 0 .2vh 0 rgba(255,255,255,.3)}
+.bnow .bsub{color:var(--on)}.bnow .btch{color:var(--on);opacity:.85}.bnow .rm{background:#fff;color:#1c1416;box-shadow:0 .3vh .8vh rgba(0,0,0,.2)}.bnow .btag{background:rgba(255,255,255,.9);color:#1c1416}.bnow .btag.t{background:#B3121F;color:#fff}.bnow .btag.x{background:#fff;color:#6D28D9}.bnow .btag.p{background:#fff;color:#0369A1}
+.bnow:after{display:none;content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-110%);animation:bShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes bShine{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.bnow.idle{background:repeating-linear-gradient(135deg,#fbf3f3 0 1.2vh,#fff 1.2vh 2.4vh);border:.2vh dashed #ead6d6;box-shadow:none;animation:none;color:#a08f92;font:600 calc(2.4vh*var(--fit,1)) var(--body);justify-content:flex-start}
+.bnow.idle:after{display:none}
+.rm{flex:none;display:grid;place-items:center;min-width:2.4em;padding:.18em .3em;border-radius:.4em;background:var(--red);color:#fff;font:800 calc(3.2vh*var(--fit,1)) var(--display);letter-spacing:.02em;line-height:1}
+.rm small{display:none}.rm.mv small{display:block;font-size:.4em;letter-spacing:.05em;margin-bottom:.1em}
+.rm.ol{background:#fff;color:#1c1416;border:.3vh solid var(--c);font-size:calc(2.7vh*var(--fit,1))}
+.rm.mv{background:#E8590C;color:#fff;border-color:#E8590C}
+.bl{min-width:0;flex:1;display:flex;flex-direction:column;gap:.15vh;justify-content:center}
+.bl.ml{gap:.35vh}.bl.ml .bi{display:flex;align-items:baseline;gap:.5vw;min-width:0;white-space:nowrap}.bl.ml .bsub{font-size:calc(2.3vh*var(--fit,1));flex:none}.bl.ml .btch{font-size:calc(1.8vh*var(--fit,1));min-width:0}.rm.sm{font-size:calc(1.9vh*var(--fit,1));min-width:2.3em;align-self:center}
+.bsub{font:800 calc(3.1vh*var(--fit,1))/1 var(--display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btch{font:600 calc(2vh*var(--fit,1))/1.05 var(--body);color:#5c4a4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bnx .bsub{font-size:calc(2.9vh*var(--fit,1))}.bnx .btch{font-size:calc(2.1vh*var(--fit,1))}
+.btag{display:inline-block;margin-left:.5em;padding:.1em .5em;border-radius:.35em;font:800 .62em var(--display);letter-spacing:.06em;vertical-align:.15em;background:#eee;color:#333}
+.btag.t{background:#B3121F;color:#fff}.btag.x{background:#6D28D9;color:#fff}.btag.p{background:#0369A1;color:#fff}
+@keyframes bTag{50%{opacity:.55}}
+.bend{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.3vh;font:800 calc(2.4vh*var(--fit,1)) var(--display);color:var(--on);white-space:nowrap}
+.bend i{font-style:normal;font-size:.72em;letter-spacing:.16em;color:#1c1416;background:rgba(255,255,255,.9);padding:.18em .55em;border-radius:.3em}
+.bbar{position:absolute;left:0;right:0;bottom:0;height:.6vh;background:rgba(255,255,255,.35)}
+.bbar b{display:block;height:100%;background:rgba(0,0,0,.35);transition:width 1s}
+.bnx{gap:.8vw;padding:.4vh .6vw}
+.bwhen{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:4.2em;align-self:center;color:#1c1416 !important;padding:.35vh .5vw;border-radius:.8vh;background:var(--tint);border:.2vh solid var(--tint2);font:800 calc(3vh*var(--fit,1))/1 var(--display);color:#8B0A14;font-variant-numeric:tabular-nums}
+.bwhen em{font-style:normal;font:700 calc(1.9vh*var(--fit,1)) var(--body);color:#8a7a7d;margin-top:.3vh;white-space:nowrap}
+.bnx.soon .bwhen em{color:#1c1416;font-weight:800}
+.blt{flex-wrap:wrap;align-content:center;gap:.5vh .4vw;padding:.4vh 0;max-height:100%}
+.chip{display:inline-flex;align-items:center;gap:.4em;padding:.25em .6em;border-radius:2em;background:var(--tint);border:.2vh solid var(--tint2);box-shadow:0 .15vh .5vh rgba(120,20,30,.08);font:700 calc(2.3vh*var(--fit,1)) var(--display);color:var(--ink);white-space:nowrap}
+.chip b{color:#1c1416;font-variant-numeric:tabular-nums}.chip u{text-decoration:none;color:#5c4a4d}
+.chip.t{border-color:#B3121F}
+.blt .none{font:600 calc(1.9vh*var(--fit,1)) var(--body);color:#c4b3b5}
+.bflip{animation:bFlip .7s cubic-bezier(.3,.7,.3,1) both}
+@keyframes bFlip{0%{transform:perspective(60vh) rotateX(-88deg);opacity:0}60%{transform:perspective(60vh) rotateX(12deg);opacity:1}100%{transform:none}}
+.brd.enter .br{animation:bIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.07s)}
+@keyframes bIn{from{opacity:0;transform:translateX(-3vw)}to{opacity:1;transform:none}}
 .strip{display:flex;flex-direction:column;gap:.9vh;height:100%;min-height:0}
 .srow{flex:1 1 0;min-height:0;display:flex;gap:.6vw}
 .slab{flex:0 0 12vw;display:flex;align-items:center;gap:.5em;padding:0 .7em;border-radius:1vh;background:var(--c);color:var(--on);font:800 calc(3vh*var(--fit,1)) var(--display);overflow:hidden;line-height:1.05}
@@ -153,6 +203,45 @@ table.tt{width:100%;border-collapse:collapse;font:600 calc(2.45vh * var(--scale)
 @keyframes sLab{0%,70%{transform:translateX(0)}100%{transform:translateX(400%)}}
 .strip.enter .srow{animation:sIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.08s)}
 @keyframes sIn{from{opacity:0;transform:translateX(-3vw)}to{opacity:1;transform:none}}
+#grid.nowv,.nowv{overflow:hidden}
+.nowwrap{display:flex;gap:1.2vw;height:100%;min-height:0}
+.npan{display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:1.4vh;background:#fff;box-shadow:0 .4vh 1.6vh rgba(120,10,20,.10);overflow:hidden}
+.pnow{flex:55 1 0;border:.35vh solid #B3121F}.pnext{flex:45 1 0;border:.35vh solid #C9A227}
+.npan>header{display:flex;align-items:center;justify-content:space-between;padding:.7vh 1.2vw;color:#fff;font:800 calc(2.8vh*var(--fit,1)) var(--display);letter-spacing:.08em}
+.pnow>header{background:linear-gradient(90deg,#8B0A14,#C8102E)}.pnext>header{background:linear-gradient(90deg,#B8901C,#D9B441);color:#2A0A10}
+.npan>header span{font-size:.6em;letter-spacing:.03em;font-weight:700;opacity:.9}
+.pnow>header b:before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#fff;margin-right:.45em;vertical-align:.08em;animation:nDot 1.4s ease-in-out infinite}
+@keyframes nDot{50%{opacity:.25}}
+.ngrid{flex:1;min-height:0;overflow:hidden;padding:.9vh .8vw;display:grid;gap:.9vh .8vw;align-content:start}
+.pnow .ngrid{grid-template-columns:minmax(0,1fr)}.pnow.two .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pnext .ngrid{grid-template-columns:minmax(0,1fr)}
+.ng{border-radius:1vh;overflow:hidden;background:color-mix(in srgb,var(--c) 10%,#fff);border:.2vh solid color-mix(in srgb,var(--c) 45%,#fff);align-self:start}
+.ngh{background:var(--c);color:var(--on);font:800 calc(2.2vh*var(--fit,1)) var(--display);padding:.35vh .8vw;letter-spacing:.04em}
+.nr{display:grid;grid-template-columns:5.2em minmax(0,1.5fr) minmax(0,1.2fr) auto 4.6em;align-items:center;gap:.6vw;padding:.45vh .8vw;border-top:.1vh solid rgba(0,0,0,.06);font:600 calc(2.2vh*var(--fit,1)) var(--body,inherit);color:#222}
+.nr:first-of-type{border-top:0}
+.nsec{font:800 1.05em var(--display);color:#1c1416}
+.nsub{font:800 1.2em var(--display);color:#111;white-space:nowrap;overflow:hidden;display:flex;align-items:center}.ntag{flex:none}
+.nteach{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+.nroom{font:800 1em var(--display);background:var(--c);color:var(--on);border-radius:.6vh;padding:0 .45em;text-align:center;min-width:2.4em}
+.nroom:empty{background:none}.nroom.mv{background:#E07A00;color:#fff}
+.ntime{font:800 .95em var(--display);color:#8B0A14;text-align:right;line-height:1.05;display:flex;flex-direction:column;align-items:flex-end}
+.ntime small{font:700 .68em var(--body,inherit);color:#777}
+.pnext .ntime{color:#7a5a00}
+.ntag{font-style:normal;font-size:.55em;background:#B3121F;color:#fff;border-radius:.4em;padding:.05em .4em;margin-left:.4em;vertical-align:.25em}
+.nempty{grid-column:1/-1;text-align:center;padding:4vh 1vw;font:700 calc(2.6vh*var(--fit,1)) var(--display);color:#999}
+
+.byeScene{position:relative;height:100%;min-height:50vh;border-radius:1.6vh;overflow:hidden;background:linear-gradient(180deg,#0B1030 0%,#1B1F4F 55%,#3A1D3F 100%);display:flex;align-items:center;justify-content:center}
+.bStars{position:absolute;inset:0}.bStars i{position:absolute;width:.5vh;height:.5vh;border-radius:50%;background:#fff;box-shadow:0 0 .8vh #fff;animation:bTw 3s ease-in-out infinite}
+@keyframes bTw{0%,100%{opacity:.2}50%{opacity:1}}
+.bMoon{position:absolute;top:8%;right:12%;width:13vh;height:13vh;border-radius:50%;box-shadow:2.6vh 1.6vh 0 0 #FFE9A8;filter:drop-shadow(0 0 2vh rgba(255,233,168,.6));animation:bFl 6s ease-in-out infinite}
+@keyframes bFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4vh)}}
+.bText{position:relative;text-align:center;color:#fff;padding:0 4vw;margin-bottom:10vh}
+.b1{font:800 7vh/1.1 var(--display);letter-spacing:.01em;text-shadow:0 .4vh 2vh rgba(0,0,0,.4)}
+.b2{margin-top:2.4vh;font:600 3.4vh var(--body,inherit);color:#E8D9FF;animation:bGl 4s ease-in-out infinite}
+@keyframes bGl{0%,100%{opacity:.75}50%{opacity:1}}
+.bRoad{position:absolute;left:0;right:0;bottom:0;height:12vh;background:#14142a;border-top:.4vh solid #2b2b55}
+.bLine{position:absolute;left:0;right:0;top:50%;height:.6vh;background:repeating-linear-gradient(90deg,#FFE27A 0 4vw,transparent 4vw 8vw);opacity:.6}
+.bCar{position:absolute;bottom:3.2vh;width:16vh;height:auto;left:-20vh;animation:bDr 12s linear infinite}
+@keyframes bDr{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 40vh))}}
 .gc{display:flex;flex-direction:column;gap:.3vh;min-height:0;min-width:0}
 .card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:.2vh .6vw;border-radius:.8vh;border-left:.8vh solid var(--c);background:var(--tint);color:var(--ink)}
 .card .cs{display:flex;align-items:baseline;gap:.5em;white-space:nowrap;font:800 calc(1.95vh*var(--scale)*var(--fit,1))/1.1 var(--display)}
@@ -1049,6 +1138,128 @@ function cardHtml(r, slotTime, nowM, rgOver) {
     ((tpill || pill) ? `<div class="cth">${tpill || pill}</div>` : '') + `</div>`;
 }
 
+/* Board view (admin office): airport-departures style. One row per class section:
+   NOW (room, subject, teacher, time left + progress bar) | NEXT (start time, countdown, room) | LATER (small chips).
+   Cells that change flip over like a departures board. */
+
+/* NOW view (30 Nov): time first. Left = what is running right now, right = what comes next.
+   Inside each, classes are grouped by their group (XII Boys, XI Girls ...) in the group colour. */
+
+/* End-of-day screen: night sky, crescent moon, twinkling stars, a car driving home. Built once, so the
+   minute refresh does not restart the animation. */
+function showBye(box) {
+  box.classList.remove('board', 'nowv');
+  if (box.querySelector('.byeScene')) return;
+  let st = ''; for (let i = 0; i < 38; i++) { const x = (i * 37 % 100), y = (i * 53 % 62), d = (i % 7) * 0.45, z = 0.6 + (i % 3) * 0.35;
+    st += `<i style="left:${x}%;top:${y}%;animation-delay:${d}s;transform:scale(${z})"></i>`; }
+  box.innerHTML = `<div class="byeScene"><div class="bStars">${st}</div><div class="bMoon"></div>
+    <div class="bText"><div class="b1">Classes are over for today</div><div class="b2">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div>
+    <div class="bRoad"><div class="bLine"></div><svg class="bCar" viewBox="0 0 120 50"><path d="M10 34 L18 20 Q22 14 32 14 L72 14 Q82 14 88 20 L100 30 L110 32 Q116 33 116 39 L116 42 L6 42 L6 38 Q6 34 10 34Z" fill="#C8102E"/><path d="M26 20 L34 17 L52 17 L52 29 L22 29Z M58 17 L74 17 Q80 17 84 22 L88 29 L58 29Z" fill="#cfe3ff" opacity=".9"/><circle cx="30" cy="42" r="8" fill="#222"/><circle cx="30" cy="42" r="3.5" fill="#bbb"/><circle cx="92" cy="42" r="8" fill="#222"/><circle cx="92" cy="42" r="3.5" fill="#bbb"/><rect x="108" y="33" width="7" height="4" rx="1.5" fill="#FFE27A"/></svg></div></div>`;
+}
+function renderNow(box, vis0, nowM) {
+  box.classList.remove('board'); box.classList.add('nowv');
+  const live = vis0.filter(it => it.kind !== 'break' && it.range && nowM < it.range[1]);
+  const order = new Map(); (S.groups || []).forEach((g, i) => order.set(g.id, i));
+  const GR = { XII: 0, XI: 1, X: 2, IX: 3 };
+  const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
+  const ends = t => String(t || '').split(/\s*[-–—]\s*/);
+  const secs = new Map();
+  live.forEach(it => Object.keys(it.cells).forEach(rm => it.cells[rm].forEach(r => {
+    const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
+    if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
+    const L = secs.get(k).slots; let sl = L.find(x => x.it === it); if (!sl) L.push(sl = { it, rs: [] }); sl.rs.push(r); })));
+  const now = [], next = [];
+  secs.forEach(({ inf, slots }, k) => {
+    slots.sort((a, b) => a.it.range[0] - b.it.range[0]);
+    const runs = []; slots.forEach(sl => { const p = runs[runs.length - 1];
+      if (p && sig(p.rs) === sig(sl.rs) && sl.it.range[0] - p.b.range[1] <= 45) p.b = sl.it; else runs.push({ a: sl.it, b: sl.it, rs: sl.rs }); });
+    const cur = runs.find(x => nowM >= x.a.range[0] && nowM < x.b.range[1]);
+    const nx = runs.find(x => x.a.range[0] > nowM);
+    const pack = x => ({ k, inf, rs: x.rs, a: x.a.range[0], b: x.b.range[1], tm: fmtRange(ends(x.a.time)[0] + '-' + (ends(x.b.time)[1] || '')) });
+    if (cur) now.push(pack(cur));
+    if (nx) next.push(pack(nx));
+  });
+  const mins = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : m + ' min';
+  const groups = list => { const m = new Map();
+    list.forEach(x => { if (!m.has(x.inf.key)) m.set(x.inf.key, { inf: x.inf, items: [] }); m.get(x.inf.key).items.push(x); });
+    return [...m.values()].sort((a, b) => (order.get(a.inf.key) ?? 99) - (order.get(b.inf.key) ?? 99) || (GR[a.inf.cls] ?? 9) - (GR[b.inf.cls] ?? 9))
+      .map(g => { g.items.sort((a, b) => a.a - b.a || a.k.localeCompare(b.k, 'en', { numeric: true })); return g; }); };
+  const row = (x, isNow) => x.rs.map((r, i) => { const n = String(r.note || '').trim(), rf = roomFrom(r), rm = String(r.room || '').toUpperCase(), th = teachName(r.teacher);
+    const ex = /test|exam|quiz|mid/i.test(n + ' ' + r.subj);
+    return `<div class="nr">${i ? '<span class="nsec"></span>' : `<span class="nsec">${esc(x.k)}</span>`}` +
+      `<span class="nsub">${esc(subjName(r.subj) || n || '—')}${n && ex ? '<em class="ntag">' + esc(/mid/i.test(n) ? 'MID' : /quiz/i.test(n) ? 'QUIZ' : 'TEST') + '</em>' : ''}</span>` +
+      `<span class="nteach">${esc(th || '')}</span>` +
+      `<span class="nroom${rf ? ' mv' : ''}">${rm ? (rf ? esc(rf) + '→' : '') + esc(rm) : ''}</span>` +
+      `<span class="ntime">${i ? '' : isNow ? 'till ' + esc(x.tm.split(/\s*[–-]\s*/).pop()) + '<small>' + mins(x.b - nowM) + ' left</small>' : esc(x.tm.split(/\s*[–-]\s*/)[0]) + '<small>in ' + mins(x.a - nowM) + '</small>'}</span></div>`; }).join('');
+  const panel = (title, list, isNow) => {
+    const gs = groups(list);
+    let h = `<section class="npan ${isNow ? 'pnow' : 'pnext'}"><header><b>${title}</b><span>${isNow ? list.length + ' class' + (list.length === 1 ? '' : 'es') + ' running' : list.length ? 'coming up' : ''}</span></header><div class="ngrid">`;
+    if (!gs.length) h += `<div class="nempty">${isNow ? 'No class running right now' : 'No more classes today'}</div>`;
+    gs.forEach(g => { h += `<div class="ng" style="--c:${g.inf.color};--on:${inkOn(g.inf.color)}"><div class="ngh">${esc(g.inf.label)}</div>${g.items.map(x => row(x, isNow)).join('')}</div>`; });
+    return h + '</div></section>'; };
+  if (!now.length && !next.length) { showBye(box); return; }
+  box.innerHTML = `<div class="nowwrap">${panel('NOW', now, true)}${panel('NEXT', next, false)}</div>`;
+  let fit = 1.5; const over = () => [].some.call(box.querySelectorAll('.ngrid'), g => g.scrollHeight > g.clientHeight + 1) || [].some.call(box.querySelectorAll('.nr'), r => r.scrollWidth > r.clientWidth + 2);
+  box.style.setProperty('--fit', fit.toFixed(2));
+  for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); }
+  if (fit < 0.8) { const pn = box.querySelector('.pnow'); pn.classList.add('two'); const f0 = fit; fit = 1.1; box.style.setProperty('--fit', fit.toFixed(2)); for (let q = 0; q < 20 && fit > 0.5 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); } if (fit < f0) { pn.classList.remove('two'); fit = f0; box.style.setProperty('--fit', fit.toFixed(2)); } }
+}
+function renderBoard(box, vis0, nowM) {
+  const vis = vis0.filter(it => it.kind !== 'break' && !(it.range && nowM >= it.range[1]));
+  const GR = { XII: 0, XI: 1, X: 2, IX: 3 }, secs = new Map();
+  vis.forEach(it => Object.keys(it.cells).forEach(rm => it.cells[rm].forEach(r => {
+    const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
+    if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
+    const S0 = secs.get(k).slots; let sl = S0.find(x => x.it === it); if (!sl) S0.push(sl = { it, rs: [] }); sl.rs.push(r); })));
+  box.classList.add('board');
+  if (!secs.size) { showBye(box); return; }
+  const list = [...secs.keys()].sort((a, b) => { const ga = GR[secs.get(a).inf.cls] ?? 9, gb = GR[secs.get(b).inf.cls] ?? 9; return ga - gb || a.localeCompare(b, 'en', { numeric: true }); });
+  const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
+  const ends = t => String(t || '').split(/\s*[-–—]\s*/);
+  const mins = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : m + ' min';
+  const subj = r => esc(subjName(r.subj).replace(/^Mathematics$/, 'Math') || (r.note || ''));
+  const tag = r => { const n = String(r.note || '').trim(), a = (n + ' ' + r.subj).toLowerCase();
+    if (/mid\s*exam|exam|test|quiz/.test(a)) return `<span class="btag t">${esc(((n + ' ' + r.subj).match(/mid\s*exam|exam|quiz|test/i) || ['TEST'])[0].toUpperCase())}</span>`;
+    if (/extra/.test(a)) return '<span class="btag x">EXTRA</span>'; if (/practice/.test(a)) return '<span class="btag p">PRACTICE</span>';
+    if (/free unit/.test(a)) return '<span class="btag">FREE UNIT</span>'; return ''; };
+  const own = r => { const m = String(r.note || '').match(/\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}/); return m ? rangeOf(m[0]) : null; };
+  const room = (r, cls) => { const rm = String(r.room || '').toUpperCase(), rf = roomFrom(r); return rm ? `<span class="rm${cls || ''}${rf ? ' mv' : ''}"><small>${rf ? esc(rf) + ' →' : 'ROOM'}</small>${esc(rm)}</span>` : ''; };
+  const multi = (rs, cls) => `<div class="bl ml">${rs.map(r => `<div class="bi">${room(r, (cls || '') + ' sm')}<span class="bsub">${subj(r)}${tag(r)}</span><span class="btch">${esc(teachName(r.teacher) || '')}</span></div>`).join('')}</div>`; // one class split across rooms (e.g. Bio / Maths groups): one compact line each
+  const hm = m => { const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + String(mm).padStart(2, '0'); };
+  const prev = box._bsig || {}, next = {};
+  let h = '<div class="brd"><div class="bh"><span>Class</span><span class="hn"><i></i>Now</span><span>Next</span><span>Later today</span></div><div class="brows">';
+  list.forEach((k, ri) => {
+    const { inf, slots } = secs.get(k), tiles = [];
+    slots.forEach(sl => { const p = tiles[tiles.length - 1];
+      if (p && sig(p.rs) === sig(sl.rs) && p.last.range && sl.it.range && sl.it.range[0] - p.last.range[1] <= 45) p.last = sl.it;
+      else tiles.push({ first: sl.it, last: sl.it, rs: sl.rs }); });
+    tiles.forEach(t => { t.rg = t.first.range && t.last.range ? [t.first.range[0], t.last.range[1]] : null; const o = t.rs.length === 1 && own(t.rs[0]); if (o && t.rg && o[0] < t.rg[1] && o[1] > t.rg[0]) t.rg = o; });
+    const nowT = tiles.find(t => t.rg && nowM >= t.rg[0] && nowM < t.rg[1]);
+    const rest = tiles.filter(t => t !== nowT && !(t.rg && nowM >= t.rg[1]));
+    const nxT = rest.find(t => t.rg && nowM < t.rg[0]) || null, later = rest.filter(t => t !== nxT);
+    let cNow, cNx, cLt;
+    if (nowT) {
+      const pct = Math.round(100 * (nowM - nowT.rg[0]) / Math.max(1, nowT.rg[1] - nowT.rg[0]));
+      cNow = `<div class="bc bnow">${nowT.rs.length === 1 ? room(nowT.rs[0]) : ''}${nowT.rs.length > 1 ? multi(nowT.rs) : `<div class="bl">${nowT.rs.map(r => `<div class="bsub">${subj(r)}${tag(r)}</div><div class="btch">${esc(teachName(r.teacher) || '')}</div>`).join('')}</div>`}` +
+        `<div class="bend"><i>NOW</i>${nowT.rs.length > 1 ? mins(nowT.rg[1] - nowM) + ' left' : 'ends in ' + mins(nowT.rg[1] - nowM)}</div><div class="bbar"><b style="width:${pct}%"></b></div></div>`;
+    } else cNow = `<div class="bc bnow idle">No class right now</div>`;
+    if (nxT) {
+      const d = nxT.rg[0] - nowM;
+      cNx = `<div class="bc bnx${d <= 15 ? ' soon' : ''}"><div class="bwhen">${hm(nxT.rg[0])}<em>in ${mins(d)}</em></div>${nxT.rs.length > 1 ? multi(nxT.rs, ' ol') : `<div class="bl">${nxT.rs.map(r => `<div class="bsub">${subj(r)}${tag(r)}</div><div class="btch">${esc(teachName(r.teacher) || '')}</div>`).join('')}</div>${room(nxT.rs[0], ' ol')}`}</div>`;
+    } else cNx = `<div class="bc bnx"><div class="blt"><span class="none">—</span></div></div>`;
+    cLt = `<div class="bc blt">${later.length ? later.slice(0, 3).map(t => `<span class="chip${t.rs.some(r => /test|exam|quiz/i.test(r.note + ' ' + r.subj)) ? ' t' : ''}"><b>${t.rg ? hm(t.rg[0]) : esc(t.first.time)}</b>${t.rs.length > 1 ? t.rs.map(r => esc(r.subj)).join(' / ') : subj(t.rs[0])}${t.rs.length === 1 && t.rs[0].room ? ` <u>${esc(String(t.rs[0].room).toUpperCase())}</u>` : ''}</span>`).join('') + (later.length > 3 ? `<span class="chip">+${later.length - 3} more</span>` : '') : '<span class="none">—</span>'}</div>`;
+    const strip = x => x.replace(/ends in [^<]*|in \d[^<]*|width:\d+%/g, ''); // the countdown ticking is not a "change"
+    const fl = (n, html) => { const st = strip(html); next[k + n] = st; return prev[k + n] !== undefined && prev[k + n] !== st ? html.replace('class="bc ', 'class="bc bflip ') : html; };
+    h += `<div class="br" style="--i:${ri};--c:${inf.color};--on:${inkOn(inf.color)};--tint:${inf.color}1f;--tint2:${inf.color}66"><div class="bc bcls${k.length > 5 ? ' long' : ''}"><b>${esc(inf.cls)}</b><span>${esc(k)}</span></div>${fl('n', cNow)}${fl('x', cNx)}${fl('l', cLt)}</div>`;
+  });
+  box._bsig = next;
+  const sigNow = list.join(','); const fresh = box.dataset.bsig !== sigNow; box.dataset.bsig = sigNow;
+  box.innerHTML = h + '</div></div>'; if (fresh) box.firstChild.classList.add('enter');
+  let fit = Math.max(0.8, Math.min(1.3, 10.5 / Math.max(list.length, 1)));
+  const over = () => [].some.call(box.querySelectorAll('.bc'), c => c.scrollHeight > c.clientHeight + 2);
+  box.style.setProperty('--fit', fit.toFixed(2));
+  for (let q = 0; q < 16 && fit > 0.7 && over(); q++) { fit -= 0.05; box.style.setProperty('--fit', fit.toFixed(2)); }
+}
 /* Strip view (27 Nov): one row per class section; across it, that class's subjects in order, each with its
    own time. No time columns. The class running now glows and blinks NOW; the next one is tagged NEXT. */
 function renderStrip(box, vis0, nowM) {
@@ -1058,7 +1269,7 @@ function renderStrip(box, vis0, nowM) {
     const k = String(r.sec || '').trim().toUpperCase(); if (!k) return;
     if (!secs.has(k)) secs.set(k, { inf: info(r), slots: [] });
     const S0 = secs.get(k).slots; let sl = S0.find(x => x.it === it); if (!sl) S0.push(sl = { it, rs: [] }); sl.rs.push(r); })));
-  if (!secs.size) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div></div>'; return; }
+  if (!secs.size) { showBye(box); return; }
   const list = [...secs.keys()].sort((a, b) => { const ga = GR[secs.get(a).inf.cls] ?? 9, gb = GR[secs.get(b).inf.cls] ?? 9; return ga - gb || a.localeCompare(b, 'en', { numeric: true }); });
   const sig = rs => rs.map(r => [r.subj, r.teacher, r.note, r.room].map(x => String(x || '').trim().toLowerCase()).join('|')).sort().join('#');
   const ends = t => String(t || '').split(/\s*[-–—]\s*/);
@@ -1152,9 +1363,9 @@ function renderGrid() {
   let nCls = items.slice(cut).filter(it => it.kind !== 'break').length, from = cut;
   while (from > 0 && nCls < 4) { from--; if (items[from].kind !== 'break') nCls++; }
   const vis = cut >= items.length ? [] : items.slice(from);
-  if (!vis.length) { box.innerHTML = '<div class="empty bye"><div class="bye2">Classes are over for today.</div><div class="bye3">Have a safe journey home. See you tomorrow, In shaa Allah!</div></div>'; return; }
+  if (!vis.length) { showBye(box); return; }
   if (S.layout === 'grid') { renderByClass(box, vis, nowM); return; }
-  if (S.layout !== 'room') { renderStrip(box, vis, nowM); return; }
+  if (S.layout !== 'room') { if (IS_OFFICE_SITE && !IS_CAMPUS2) { renderNow(box, vis, nowM); return; } box.classList.remove('board'); renderStrip(box, vis, nowM); return; }
   const rowsTpl = 'auto auto ' + vis.map(it => it.kind === 'break' ? 'auto' : 'minmax(0,1fr)').join(' ');
   let h = `<div class="g" style="grid-template-columns:10vw repeat(${rooms.length},minmax(0,1fr));grid-template-rows:${rowsTpl}">`;
   h += '<div class="gh gcorner" style="grid-row:1 / span 2;grid-column:1">Time</div>';
@@ -1490,10 +1701,10 @@ function logoSlideHtml() {
 let webTurn = 0;
 function buildSlides() {
   const out = [];
-  const webs = (S.videos || []).filter(v => v.on && v.type === 'web'), pickWeb = (!OFFICE && webs.length > 1) ? webs[webTurn++ % webs.length].id : null;
-  if (S.interLogo) out.push({ html: logoSlideHtml(), sec: S.interLogoSec });
+  const webs = (S.videos || []).filter(v => v.on && v.type === 'web' && (!IS_OFFICE_SITE || /^slides\//.test(v.file))), pickWeb = (!OFFICE && webs.length > 1) ? webs[webTurn++ % webs.length].id : null;
+  if (S.interLogo && !IS_OFFICE_SITE) out.push({ html: logoSlideHtml(), sec: S.interLogoSec }); // admin office: no logo slide, only Campus Rules + Fee Payment
   const FX = ['curtain', 'zoom', 'zoomout', 'slide', 'left', 'up', 'down', 'wipe', 'flip', 'fade'];
-  if (S.videoOn) (S.videos || []).filter(v => v.on).forEach((v, i) => {
+  if (S.videoOn) (S.videos || []).filter(v => v.on && (!IS_OFFICE_SITE || (v.type === 'web' && /^slides\//.test(v.file)))).forEach((v, i) => { /* admin office: only the slides/ page */
     const pick = v.fx || S.slideFx || 'curtain', fx = pick === 'mix' ? FX[i % FX.length] : pick, fit = v.fit || S.picFit || 'blur', u = `${rawUrl(v.file)}?v=${v.v || 0}`;
     if (v.type === 'web') { if (pickWeb && v.id !== pickWeb) return; out.push({ web: true, sec: v.sec || 80, html: `<iframe class="webslide" data-src="${v.file}?once=1&r=${Date.now()}" scrolling="no" allow="autoplay"></iframe>` }); return; }
     out.push(v.type === 'image'
@@ -1501,7 +1712,7 @@ function buildSlides() {
       : { video: true, sec: 45, html: `<video class="vid vfit-${fit === 'blur' ? 'contain' : fit}" playsinline preload="auto" src="${u}"></video>` });
   });
   const brand = $('#brand').innerHTML;
-  (S.notices || []).filter(n => n.on && ((n.title || '').trim() || (n.text || '').trim())).forEach(n =>
+  (IS_OFFICE_SITE ? [] : (S.notices || [])).filter(n => n.on && ((n.title || '').trim() || (n.text || '').trim())).forEach(n =>
     out.push({ html: `<div class="slbrand brand">${brand}</div><div class="nt"><div class="ntt">${esc(n.title)}</div><div class="ntb">${esc(n.text)}</div></div>`, sec: S.interNoticeSec }));
   return out;
 }
@@ -2255,7 +2466,7 @@ function avShow() {
   let t = 0; const done = () => { bub.classList.remove('on'); pt.classList.remove('on'); av.classList.remove('in', 'wave', 'point'); av.classList.add('out'); burst.classList.remove('go'); setTimeout(() => { portal.classList.remove('open'); portal.classList.add('close'); }, 450); setTimeout(() => { av.classList.remove('out'); portal.classList.remove('close'); document.body.classList.remove('avslide'); avBusy = false; }, 1300); };
   (function watch() { t += 500; if (avBlocked() || avMode() !== mode0 || t >= 11000) { done(); return; } setTimeout(watch, 500); })();
 }
-if (!ADMIN) setTimeout(function avLoop() { let shown = false; try { if (!avBusy && !avBlocked()) { avShow(); shown = avBusy; } } catch (e) {} setTimeout(avLoop, shown ? 2 * 60 * 1000 : 15 * 1000); }, 60 * 1000);
+if (!ADMIN && !IS_OFFICE_SITE) setTimeout(function avLoop() { /* admin office: no study-tip avatar */ let shown = false; try { if (!avBusy && !avBlocked()) { avShow(); shown = avBusy; } } catch (e) {} setTimeout(avLoop, shown ? 2 * 60 * 1000 : 15 * 1000); }, 60 * 1000);
 let lastTickOk = Date.now(); const bootAt = Date.now();
 tick(); setInterval(() => { tick(); lastTickOk = Date.now(); }, 1000); scheduleInter();
 if (!ADMIN) {
